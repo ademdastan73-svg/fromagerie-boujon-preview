@@ -291,6 +291,14 @@ footer.site .brand b{font-size:1.4rem}
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 .hin{animation:hin .9s cubic-bezier(.2,.7,.2,1) both}.hin:nth-child(2){animation-delay:.08s}.hin:nth-child(3){animation-delay:.16s}.hin:nth-child(4){animation-delay:.24s}@keyframes hin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.hin{animation:none}}
+
+/* ---- fromages volants ---- */
+.flycheese{position:absolute;right:3%;top:12%;bottom:8%;width:46%;z-index:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around}
+.shelfrow{position:relative;display:flex;align-items:flex-end;justify-content:space-around;padding:0 4% 14px}
+.plank{position:absolute;left:0;right:0;bottom:0;height:16px;border-radius:2px;background:linear-gradient(#9a7650,#5d4429);box-shadow:0 18px 26px -8px rgba(0,0,0,.75)}
+.fc{display:block;height:auto;max-height:27vh;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.6));transform-origin:50% 100%;margin-bottom:-2px}
+.hero .wrap{position:relative;z-index:1}
+@media (max-width:900px){.flycheese{display:none}}
 </style>
 </head>
 <body>
@@ -313,6 +321,10 @@ footer.site .brand b{font-size:1.4rem}
 <!-- HÉROS -->
 <section class="hero" id="accueil">
   <div class="bg"><img src="img/cave-planches.jpg" width="1536" height="2048" alt="Tommes rangées sur des planches d'épicéa dans la cave d'affinage de la Crèmerie Boujon" fetchpriority="high"></div>
+<div class="flycheese" aria-hidden="true">
+    <div class="shelfrow s1"><img class="fc" src="img/c-reblochon.png" alt="" style="width:30%"><img class="fc" src="img/c-comte-chalet.png" alt="" style="width:34%"><img class="fc" src="img/c-mothais.png" alt="" style="width:24%"><div class="plank"></div></div>
+    <div class="shelfrow s2"><img class="fc" src="img/c-bleu-termignon.png" alt="" style="width:30%"><img class="fc" src="img/c-tome-bauges.png" alt="" style="width:32%"><img class="fc" src="img/c-abondance.png" alt="" style="width:30%"><div class="plank"></div></div>
+  </div>
   <div class="wrap">
     <p class="sc hin">maître fromager affineur · depuis 1974</p>
     <h1 class=" hin">La cave d'affinage <em>de Thonon</em></h1>
@@ -902,6 +914,19 @@ Array.prototype.forEach.call(document.querySelectorAll('#bars .fill'), function(
 });
 /* léger parallaxe du héros */
 gsap.to('.hero .bg img', {yPercent:8, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+})();
+
+/* ---- fromages: fly onto the shelves ---- */
+(function(){
+  if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fc=gsap.utils.toArray('.fc');
+  gsap.from('.hero .bg img',{scale:1.18,duration:6,ease:'power2.out'});
+  gsap.from('.flycheese .plank',{scaleX:0,transformOrigin:'right center',duration:.8,stagger:.15,ease:'power3.out',delay:.3});
+  gsap.from(fc,{x:function(i){return i%2?700:-900},y:function(i){return -300-i*40},rotation:function(i){return i%2?70:-70},opacity:0,duration:1.1,stagger:.14,delay:.7,ease:'bounce.out'});
+  fc.forEach(function(e,i){gsap.to(e,{rotation:(i%2?2:-2),duration:1.6+i*.2,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.6})});
+  if(window.ScrollTrigger){
+    gsap.to('.flycheese',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  }
 })();
 </script>
 </body>
